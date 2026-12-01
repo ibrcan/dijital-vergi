@@ -11,6 +11,8 @@ use Ibrcan\DijitalVergi\Services\DebtService;
 use Ibrcan\DijitalVergi\Services\EArsivService;
 use Ibrcan\DijitalVergi\Services\ETebligatService;
 use Ibrcan\DijitalVergi\Services\PosService;
+use Ibrcan\DijitalVergi\Services\TahakkukService;
+use Ibrcan\DijitalVergi\Services\TahsilatService;
 
 final class DijitalVergiClient
 {
@@ -20,6 +22,8 @@ final class DijitalVergiClient
     private ?DebtService $debtService = null;
     private ?ETebligatService $eTebligatService = null;
     private ?PosService $posService = null;
+    private ?TahakkukService $tahakkukService = null;
+    private ?TahsilatService $tahsilatService = null;
 
     public function __construct(
         ?Config $config = null,
@@ -51,6 +55,16 @@ final class DijitalVergiClient
     public function pos(): PosService
     {
         return $this->posService ??= new PosService($this->http);
+    }
+
+    public function tahakkuk(): TahakkukService
+    {
+        return $this->tahakkukService ??= new TahakkukService($this->http);
+    }
+
+    public function tahsilat(): TahsilatService
+    {
+        return $this->tahsilatService ??= new TahsilatService($this->http);
     }
 
     public function setToken(?string $token): self

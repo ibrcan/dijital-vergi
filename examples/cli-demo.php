@@ -137,6 +137,24 @@ try {
     foreach ($payPos->items as $tx) {
         echo sprintf("   [ÖDEME] %s | %s | Üye İşyeri: %s | %.2f TRY\n", $tx->vkn, $tx->unvan, $tx->uyeIsyeriNo, $tx->tutar);
     }
+
+    $currentYear = (new DateTimeImmutable('today'))->format('Y');
+
+    echo "\n8) Tahakkuk fişleri sorgulanıyor ({$currentYear}01 - {$currentYear}12)...\n";
+    $accruals = $client->tahakkuk()->listAccruals($currentYear . '01', $currentYear . '12', pageNo: 1, pageSize: 5);
+    echo sprintf("   Toplam tahakkuk: %d\n", $accruals->pageDetail->total);
+    foreach ($accruals->items as $thk) {
+        $pdfLink = $client->tahakkuk()->getSlipPdfLink($thk);
+        echo sprintf("   %s | %s | %s | PDF: %s\n", $thk->kabulTarihi, $thk->fisNo, $thk->vergiKodu, substr($pdfLink, 0, 80));
+    }
+
+    echo "\n9) Ödeme alındıları sorgulanıyor ({$currentYear})...\n";
+    $receipts = $client->tahsilat()->listReceipts($currentYear, pageNo: 1, pageSize: 5);
+    echo sprintf("   Toplam alındı: %d\n", $receipts->pageDetail->total);
+    foreach ($receipts->items as $alindi) {
+        $pdfLink = $alindi->downloadable ? $client->tahsilat()->getReceiptPdfLink($alindi) : '(indirilemez)';
+        echo sprintf("   %s | %s | %.2f TRY | PDF: %s\n", $alindi->islemTarihi, $alindi->alindiNo, $alindi->toplamOdenen, substr($pdfLink, 0, 80));
+    }
 } catch (ApiException $e) {
     fwrite(STDERR, "API Hatası ({$e->statusCode}): {$e->getMessage()}\n");
     exit(1);

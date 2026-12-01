@@ -11,6 +11,7 @@ Resim doğrulama kodunu (CAPTCHA) otomatik kırmaya çalışmaz; bunun yerine **
 - [x] **Faz 2 — Borç Bilgileri:** Özet ve detaylı borç sorgulama
 - [x] **Faz 3 — e-Tebligat:** Tebligat listeleme, zarf açma, ek/belge indirme ve arşivleme
 - [x] **Faz 4 — POS İşlem Bilgilerim:** Banka ve ödeme/e-para kuruluşu POS hareketleri
+- [x] **Faz 5 — Tahakkuklarım & Alındılar:** Tahakkuk fişi listeleme/PDF linki (`tahakkuk-goruntule`), ödeme alındıları listeleme/PDF linki (`alindi-indir`), ödeme ve ödeme detay sorgulama
 
 ## Gereksinimler
 
@@ -109,6 +110,20 @@ $notifications = $client->eTebligat()->listNotifications(archived: false);
 // POS işlem bilgileri (Banka & Ödeme/e-Para Kuruluşu):
 $bankPos = $client->pos()->listBankTransactions(2026, 11);
 $payPos = $client->pos()->listPaymentInstitutionTransactions(2026, 11);
+
+// Tahakkuk fişleri ve tekil Tahakkuk Fişi PDF linki:
+$accruals = $client->tahakkuk()->listAccruals('2026-01', '2026-12');
+foreach ($accruals->items as $item) {
+    $pdfLink = $client->tahakkuk()->getSlipPdfLink($item);
+}
+
+// Ödeme alındıları ve tekil Alındı PDF linki:
+$receipts = $client->tahsilat()->listReceipts(2026);
+foreach ($receipts->items as $alindi) {
+    if ($alindi->downloadable) {
+        $pdfLink = $client->tahsilat()->getReceiptPdfLink($alindi);
+    }
+}
 
 // İşiniz bitince oturumu kapatın:
 $client->auth()->logout();

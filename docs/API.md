@@ -81,3 +81,11 @@ Bu doküman, `https://dijital.gib.gov.tr` portalının ağ istekleri ve frontend
 ## Faz 4: POS İşlem Bilgilerim (Uygulandı)
 - `POST /apigateway/mali-bilgiler/pos-islem/banka-bilgileri` (`data: { yil, ay }`)
 - `POST /apigateway/mali-bilgiler/pos-islem/odeme-kurulus-bilgileri` (`data: { yil, ay }`)
+
+## Faz 5: Tahakkuklarım & Tahsilat / Alındılar (Uygulandı)
+- `POST /apigateway/api/tahakkuklarim/tahakkuk-sorgula` (`data: { baslangicTarihi: YYYYMM, bitisTarihi: YYYYMM, vdKodu? }`)
+- `POST /apigateway/api/tahakkuklarim/tahakkuk-goruntule` (`data: { secureId, orgoid, thkFisNo }` → `{ reportLink }`)
+- `POST /apigateway/api/tahsilat-bilgilerim/alindi-sorgula` (`data: { yil, vdKodu?, vergiTuru?, vergiDonemBaslangic?, vergiDonemBitis? }`)
+- `POST /apigateway/api/tahsilat-bilgilerim/alindi-indir` (`data: { alindiNo, secureId }, toBeLink: true` → `{ reportLink }`)
+- `POST /apigateway/api/tahsilat-bilgilerim/odeme-sorgula` (`data: { alindiNo, secureId, yil }`)
+- `POST /apigateway/api/tahsilat-bilgilerim/odeme-detay-sorgula` (`data: { orgOid, odemeBelgeNo, secureId }`)
