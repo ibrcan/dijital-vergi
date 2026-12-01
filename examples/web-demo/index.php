@@ -6,8 +6,8 @@ session_start();
 
 require __DIR__ . '/../../vendor/autoload.php';
 
-use Ibrcan\DijitalVergi\DijitalVergiClient;
-use Ibrcan\DijitalVergi\Exceptions\ApiException;
+use Icannettr\DijitalVergi\DijitalVergiClient;
+use Icannettr\DijitalVergi\Exceptions\ApiException;
 
 $client = new DijitalVergiClient();
 $error = null;
@@ -72,7 +72,7 @@ if (empty($_SESSION['gib_token'])) {
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>ibrcan/dijital-vergi — Web Demo</title>
+    <title>icannettr/dijital-vergi — Web Demo</title>
     <style>
         body { font-family: system-ui, -apple-system, sans-serif; max-width: 860px; margin: 40px auto; padding: 0 16px; color: #1f2937; }
         .card { border: 1px solid #e5e7eb; border-radius: 10px; padding: 24px; background: #fff; }

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Ibrcan\DijitalVergi\Exceptions;
+namespace Icannettr\DijitalVergi\Exceptions;
 
-use Ibrcan\DijitalVergi\DTO\ApiMessage;
+use Icannettr\DijitalVergi\DTO\ApiMessage;
 use Throwable;
 
 class ApiException extends DijitalVergiException

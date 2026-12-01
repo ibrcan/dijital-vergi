@@ -1,6 +1,6 @@
 # Katkıda Bulunma (Contributing)
 
-`ibrcan/dijital-vergi` projesine katkı sağlamayı düşündüğünüz için teşekkür ederiz!
+`icannettr/dijital-vergi` projesine katkı sağlamayı düşündüğünüz için teşekkür ederiz!
 
 ## Kurallar
 

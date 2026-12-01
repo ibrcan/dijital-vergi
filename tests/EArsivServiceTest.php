@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Ibrcan\DijitalVergi\Tests;
+namespace Icannettr\DijitalVergi\Tests;
 
 use DateTimeImmutable;
 use GuzzleHttp\Client as GuzzleClient;
@@ -10,8 +10,8 @@ use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
-use Ibrcan\DijitalVergi\DijitalVergiClient;
-use Ibrcan\DijitalVergi\Enums\SortDirection;
+use Icannettr\DijitalVergi\DijitalVergiClient;
+use Icannettr\DijitalVergi\Enums\SortDirection;
 use PHPUnit\Framework\TestCase;
 
 final class EArsivServiceTest extends TestCase

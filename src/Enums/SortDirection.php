@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Ibrcan\DijitalVergi\Enums;
+namespace Icannettr\DijitalVergi\Enums;
 
 enum SortDirection: string
 {

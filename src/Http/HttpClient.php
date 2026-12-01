@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Ibrcan\DijitalVergi\Http;
+namespace Icannettr\DijitalVergi\Http;
 
 use Composer\CaBundle\CaBundle;
 use GuzzleHttp\Client as GuzzleClient;
 use GuzzleHttp\ClientInterface;
 use GuzzleHttp\Exception\GuzzleException;
-use Ibrcan\DijitalVergi\Config;
-use Ibrcan\DijitalVergi\DTO\ApiMessage;
-use Ibrcan\DijitalVergi\Enums\SortDirection;
-use Ibrcan\DijitalVergi\Exceptions\ApiException;
-use Ibrcan\DijitalVergi\Exceptions\AuthenticationException;
+use Icannettr\DijitalVergi\Config;
+use Icannettr\DijitalVergi\DTO\ApiMessage;
+use Icannettr\DijitalVergi\Enums\SortDirection;
+use Icannettr\DijitalVergi\Exceptions\ApiException;
+use Icannettr\DijitalVergi\Exceptions\AuthenticationException;
 use JsonException;
 
 final class HttpClient

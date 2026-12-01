@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Ibrcan\DijitalVergi\Services;
+namespace Icannettr\DijitalVergi\Services;
 
-use Ibrcan\DijitalVergi\DTO\ETebligatCounts;
-use Ibrcan\DijitalVergi\DTO\ETebligatDocument;
-use Ibrcan\DijitalVergi\DTO\ETebligatDocuments;
-use Ibrcan\DijitalVergi\DTO\ETebligatItem;
-use Ibrcan\DijitalVergi\DTO\PageDetail;
-use Ibrcan\DijitalVergi\DTO\PaginatedResult;
-use Ibrcan\DijitalVergi\Exceptions\ApiException;
-use Ibrcan\DijitalVergi\Http\HttpClient;
+use Icannettr\DijitalVergi\DTO\ETebligatCounts;
+use Icannettr\DijitalVergi\DTO\ETebligatDocument;
+use Icannettr\DijitalVergi\DTO\ETebligatDocuments;
+use Icannettr\DijitalVergi\DTO\ETebligatItem;
+use Icannettr\DijitalVergi\DTO\PageDetail;
+use Icannettr\DijitalVergi\DTO\PaginatedResult;
+use Icannettr\DijitalVergi\Exceptions\ApiException;
+use Icannettr\DijitalVergi\Http\HttpClient;
 
 final class ETebligatService
 {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Ibrcan\DijitalVergi;
+namespace Icannettr\DijitalVergi;
 
 final readonly class Config
 {

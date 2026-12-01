@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Ibrcan\DijitalVergi\Tests;
+namespace Icannettr\DijitalVergi\Tests;
 
 use GuzzleHttp\Client as GuzzleClient;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
-use Ibrcan\DijitalVergi\DijitalVergiClient;
-use Ibrcan\DijitalVergi\Enums\SortDirection;
-use Ibrcan\DijitalVergi\Exceptions\DijitalVergiException;
+use Icannettr\DijitalVergi\DijitalVergiClient;
+use Icannettr\DijitalVergi\Enums\SortDirection;
+use Icannettr\DijitalVergi\Exceptions\DijitalVergiException;
 use PHPUnit\Framework\TestCase;
 
 final class PosServiceTest extends TestCase

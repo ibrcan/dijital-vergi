@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Ibrcan\DijitalVergi\Services;
+namespace Icannettr\DijitalVergi\Services;
 
-use Ibrcan\DijitalVergi\DTO\DebtInquiryResult;
-use Ibrcan\DijitalVergi\DTO\DebtItem;
-use Ibrcan\DijitalVergi\DTO\DebtSummary;
-use Ibrcan\DijitalVergi\DTO\PageDetail;
-use Ibrcan\DijitalVergi\Enums\SortDirection;
-use Ibrcan\DijitalVergi\Http\HttpClient;
+use Icannettr\DijitalVergi\DTO\DebtInquiryResult;
+use Icannettr\DijitalVergi\DTO\DebtItem;
+use Icannettr\DijitalVergi\DTO\DebtSummary;
+use Icannettr\DijitalVergi\DTO\PageDetail;
+use Icannettr\DijitalVergi\Enums\SortDirection;
+use Icannettr\DijitalVergi\Http\HttpClient;
 
 final class DebtService
 {

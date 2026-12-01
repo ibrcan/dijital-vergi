@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Ibrcan\DijitalVergi\Tests;
+namespace Icannettr\DijitalVergi\Tests;
 
 use GuzzleHttp\Client as GuzzleClient;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
-use Ibrcan\DijitalVergi\DijitalVergiClient;
+use Icannettr\DijitalVergi\DijitalVergiClient;
 use PHPUnit\Framework\TestCase;
 
 final class ETebligatServiceTest extends TestCase

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Ibrcan\DijitalVergi\Exceptions;
+namespace Icannettr\DijitalVergi\Exceptions;
 
 class AuthenticationException extends ApiException
 {
