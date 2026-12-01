@@ -1,0 +1,7 @@
+/vendor/
+/.phpunit.result.cache
+/.env
+/captcha.png
+/composer.lock
+.DS_Store
+Thumbs.db

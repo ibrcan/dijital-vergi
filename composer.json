@@ -1,0 +1,41 @@
+{
+    "name": "ibrcan/dijital-vergi",
+    "description": "GİB Dijital Vergi Dairesi (dijital.gib.gov.tr) için modern PHP 8.4+ SDK — iki adımlı CAPTCHA/2FA girişi, gelen e-Arşiv faturaları, borç, e-Tebligat ve POS sorgulama.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "gib",
+        "dijital-vergi-dairesi",
+        "e-arsiv",
+        "efatura",
+        "fatura",
+        "vergi",
+        "e-tebligat",
+        "php"
+    ],
+    "require": {
+        "php": "^8.4",
+        "composer/ca-bundle": "^1.6",
+        "guzzlehttp/guzzle": "^7.9"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5 || ^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Ibrcan\\DijitalVergi\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Ibrcan\\DijitalVergi\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}
