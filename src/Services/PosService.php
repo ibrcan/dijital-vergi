@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Icannettr\DijitalVergi\Services;
+namespace Ibrcan\DijitalVergi\Services;
 
-use Icannettr\DijitalVergi\DTO\PageDetail;
-use Icannettr\DijitalVergi\DTO\PaginatedResult;
-use Icannettr\DijitalVergi\DTO\PosTransaction;
-use Icannettr\DijitalVergi\Enums\SortDirection;
-use Icannettr\DijitalVergi\Exceptions\DijitalVergiException;
-use Icannettr\DijitalVergi\Http\HttpClient;
+use Ibrcan\DijitalVergi\DTO\PageDetail;
+use Ibrcan\DijitalVergi\DTO\PaginatedResult;
+use Ibrcan\DijitalVergi\DTO\PosTransaction;
+use Ibrcan\DijitalVergi\Enums\SortDirection;
+use Ibrcan\DijitalVergi\Exceptions\DijitalVergiException;
+use Ibrcan\DijitalVergi\Http\HttpClient;
 
 final class PosService
 {

@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Icannettr\DijitalVergi\Tests;
+namespace Ibrcan\DijitalVergi\Tests;
 
 use GuzzleHttp\Client as GuzzleClient;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
-use Icannettr\DijitalVergi\DijitalVergiClient;
-use Icannettr\DijitalVergi\Enums\TwoFactorChannel;
-use Icannettr\DijitalVergi\Exceptions\AuthenticationException;
+use Ibrcan\DijitalVergi\DijitalVergiClient;
+use Ibrcan\DijitalVergi\Enums\TwoFactorChannel;
+use Ibrcan\DijitalVergi\Exceptions\AuthenticationException;
 use PHPUnit\Framework\TestCase;
 
 final class AuthServiceTest extends TestCase

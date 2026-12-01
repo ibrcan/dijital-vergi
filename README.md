@@ -1,4 +1,4 @@
-# icannettr/dijital-vergi
+# ibrcan/dijital-vergi
 
 GİB **Dijital Vergi Dairesi** (`https://dijital.gib.gov.tr`) için modern **PHP 8.4+** SDK.
 
@@ -21,7 +21,7 @@ Resim doğrulama kodunu (CAPTCHA) otomatik kırmaya çalışmaz; bunun yerine **
 ## Kurulum
 
 ```bash
-composer require icannettr/dijital-vergi
+composer require ibrcan/dijital-vergi
 ```
 
 ## Hızlı Başlangıç
@@ -31,7 +31,7 @@ composer require icannettr/dijital-vergi
 ```php
 <?php
 
-use Icannettr\DijitalVergi\DijitalVergiClient;
+use Ibrcan\DijitalVergi\DijitalVergiClient;
 
 $client = new DijitalVergiClient();
 $captcha = $client->auth()->getCaptcha();
@@ -47,8 +47,8 @@ $cid = $captcha->cid;
 ```php
 <?php
 
-use Icannettr\DijitalVergi\DijitalVergiClient;
-use Icannettr\DijitalVergi\Enums\TwoFactorChannel;
+use Ibrcan\DijitalVergi\DijitalVergiClient;
+use Ibrcan\DijitalVergi\Enums\TwoFactorChannel;
 
 $client = new DijitalVergiClient();
 
@@ -75,7 +75,7 @@ $token = $login->token;
 ```php
 <?php
 
-use Icannettr\DijitalVergi\DijitalVergiClient;
+use Ibrcan\DijitalVergi\DijitalVergiClient;
 
 $client = (new DijitalVergiClient())->setToken($token);
 

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use Icannettr\DijitalVergi\DijitalVergiClient;
-use Icannettr\DijitalVergi\Enums\TwoFactorChannel;
-use Icannettr\DijitalVergi\Exceptions\ApiException;
+use Ibrcan\DijitalVergi\DijitalVergiClient;
+use Ibrcan\DijitalVergi\Enums\TwoFactorChannel;
+use Ibrcan\DijitalVergi\Exceptions\ApiException;
 
 $client = new DijitalVergiClient();
 

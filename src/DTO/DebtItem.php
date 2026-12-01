@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Icannettr\DijitalVergi\DTO;
+namespace Ibrcan\DijitalVergi\DTO;
 
 final readonly class DebtItem
 {

@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Icannettr\DijitalVergi\Services;
+namespace Ibrcan\DijitalVergi\Services;
 
 use DateTimeImmutable;
 use DateTimeInterface;
-use Icannettr\DijitalVergi\DTO\EArsivInvoice;
-use Icannettr\DijitalVergi\DTO\MucbirSebepStatus;
-use Icannettr\DijitalVergi\DTO\PageDetail;
-use Icannettr\DijitalVergi\DTO\PaginatedResult;
-use Icannettr\DijitalVergi\Enums\SortDirection;
-use Icannettr\DijitalVergi\Exceptions\DijitalVergiException;
-use Icannettr\DijitalVergi\Http\HttpClient;
+use Ibrcan\DijitalVergi\DTO\EArsivInvoice;
+use Ibrcan\DijitalVergi\DTO\MucbirSebepStatus;
+use Ibrcan\DijitalVergi\DTO\PageDetail;
+use Ibrcan\DijitalVergi\DTO\PaginatedResult;
+use Ibrcan\DijitalVergi\Enums\SortDirection;
+use Ibrcan\DijitalVergi\Exceptions\DijitalVergiException;
+use Ibrcan\DijitalVergi\Http\HttpClient;
 
 final class EArsivService
 {

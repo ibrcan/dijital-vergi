@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Icannettr\DijitalVergi\Services;
+namespace Ibrcan\DijitalVergi\Services;
 
-use Icannettr\DijitalVergi\DTO\CaptchaChallenge;
-use Icannettr\DijitalVergi\DTO\LoginResult;
-use Icannettr\DijitalVergi\DTO\UserInfo;
-use Icannettr\DijitalVergi\Enums\TwoFactorChannel;
-use Icannettr\DijitalVergi\Exceptions\AuthenticationException;
-use Icannettr\DijitalVergi\Http\HttpClient;
+use Ibrcan\DijitalVergi\DTO\CaptchaChallenge;
+use Ibrcan\DijitalVergi\DTO\LoginResult;
+use Ibrcan\DijitalVergi\DTO\UserInfo;
+use Ibrcan\DijitalVergi\Enums\TwoFactorChannel;
+use Ibrcan\DijitalVergi\Exceptions\AuthenticationException;
+use Ibrcan\DijitalVergi\Http\HttpClient;
 
 final class AuthService
 {
@@ -192,7 +192,7 @@ final class AuthService
     }
 
     /**
-     * @param list<\Icannettr\DijitalVergi\DTO\ApiMessage> $messages
+     * @param list<\Ibrcan\DijitalVergi\DTO\ApiMessage> $messages
      */
     private function firstErrorText(array $messages, string $fallback): string
     {

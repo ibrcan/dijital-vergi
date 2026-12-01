@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Icannettr\DijitalVergi\Exceptions;
+namespace Ibrcan\DijitalVergi\Exceptions;
 
 use RuntimeException;
 

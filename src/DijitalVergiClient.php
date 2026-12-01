@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Icannettr\DijitalVergi;
+namespace Ibrcan\DijitalVergi;
 
 use GuzzleHttp\ClientInterface;
-use Icannettr\DijitalVergi\Http\HttpClient;
-use Icannettr\DijitalVergi\Services\AuthService;
-use Icannettr\DijitalVergi\Services\DebtService;
-use Icannettr\DijitalVergi\Services\EArsivService;
-use Icannettr\DijitalVergi\Services\ETebligatService;
-use Icannettr\DijitalVergi\Services\PosService;
+use Ibrcan\DijitalVergi\Http\HttpClient;
+use Ibrcan\DijitalVergi\Services\AuthService;
+use Ibrcan\DijitalVergi\Services\DebtService;
+use Ibrcan\DijitalVergi\Services\EArsivService;
+use Ibrcan\DijitalVergi\Services\ETebligatService;
+use Ibrcan\DijitalVergi\Services\PosService;
 
 final class DijitalVergiClient
 {

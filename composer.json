@@ -1,5 +1,5 @@
 {
-    "name": "icannettr/dijital-vergi",
+    "name": "ibrcan/dijital-vergi",
     "description": "GİB Dijital Vergi Dairesi (dijital.gib.gov.tr) için modern PHP 8.4+ SDK — iki adımlı CAPTCHA/2FA girişi, gelen e-Arşiv faturaları, borç, e-Tebligat ve POS sorgulama.",
     "type": "library",
     "license": "MIT",
@@ -23,12 +23,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Icannettr\\DijitalVergi\\": "src/"
+            "Ibrcan\\DijitalVergi\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Icannettr\\DijitalVergi\\Tests\\": "tests/"
+            "Ibrcan\\DijitalVergi\\Tests\\": "tests/"
         }
     },
     "scripts": {

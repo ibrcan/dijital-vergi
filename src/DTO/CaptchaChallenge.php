@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Icannettr\DijitalVergi\DTO;
+namespace Ibrcan\DijitalVergi\DTO;
 
-use Icannettr\DijitalVergi\Exceptions\DijitalVergiException;
+use Ibrcan\DijitalVergi\Exceptions\DijitalVergiException;
 
 final readonly class CaptchaChallenge
 {
