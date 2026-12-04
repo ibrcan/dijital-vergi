@@ -88,4 +88,20 @@ final class DijitalVergiClient
     {
         return $this->http;
     }
+
+    /**
+     * Herhangi bir servisten dönen `reportLink` (PDF/Excel URL veya data URI) içeriğini binary olarak indirir.
+     */
+    public function downloadReport(string $reportLink): string
+    {
+        return $this->http->downloadReport($reportLink);
+    }
+
+    /**
+     * Herhangi bir servisten dönen `reportLink` içeriğini belirtilen dosya yoluna kaydeder.
+     */
+    public function saveReportToFile(string $reportLink, string $filePath): int
+    {
+        return $this->http->saveReportToFile($reportLink, $filePath);
+    }
 }

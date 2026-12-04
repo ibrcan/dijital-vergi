@@ -117,13 +117,20 @@ foreach ($accruals->items as $item) {
     $pdfLink = $client->tahakkuk()->getSlipPdfLink($item);
 }
 
-// Ödeme alındıları ve tekil Alındı PDF linki:
+// Ödeme alındıları, filtre seçenekleri ve PDF/Excel dışa aktarım:
 $receipts = $client->tahsilat()->listReceipts(2026);
+// $receipts->vergiDaireleri ve $receipts->vergiTurleri filtre listeleri hazırdır
 foreach ($receipts->items as $alindi) {
     if ($alindi->downloadable) {
         $pdfLink = $client->tahsilat()->getReceiptPdfLink($alindi);
+        // URL veya BASE64 data URI fark etmeksizin diske kaydedin:
+        $client->saveReportToFile($pdfLink, "alindi-{$alindi->alindiNo}.pdf");
     }
 }
+
+// Alındı listesi Excel (detaylı/detaysız) veya PDF dışa aktarımı:
+$excelLink = $client->tahsilat()->exportReceiptsExcelLink(2026, detailed: true);
+$client->saveReportToFile($excelLink, 'alindilar-2026.xlsx');
 
 // İşiniz bitince oturumu kapatın:
 $client->auth()->logout();

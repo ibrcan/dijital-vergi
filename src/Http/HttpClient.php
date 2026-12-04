@@ -13,6 +13,7 @@ use Ibrcan\DijitalVergi\DTO\ApiMessage;
 use Ibrcan\DijitalVergi\Enums\SortDirection;
 use Ibrcan\DijitalVergi\Exceptions\ApiException;
 use Ibrcan\DijitalVergi\Exceptions\AuthenticationException;
+use Ibrcan\DijitalVergi\Exceptions\DijitalVergiException;
 use JsonException;
 
 final class HttpClient
@@ -141,6 +142,90 @@ final class HttpClient
         }
 
         return $this->post($url, $payload, $pageName);
+    }
+
+    /**
+     * GİB'den dönen `reportLink` (HTTP URL, data: URI veya ham base64) içeriğini binary olarak döndürür.
+     */
+    public function downloadReport(string $reportLink): string
+    {
+        $trimmed = trim($reportLink);
+        if ($trimmed === '') {
+            throw new DijitalVergiException('İndirilecek rapor bağlantısı boş olamaz.');
+        }
+
+        if (str_starts_with($trimmed, 'data:')) {
+            $commaPos = strpos($trimmed, ',');
+            if ($commaPos === false) {
+                throw new DijitalVergiException('Geçersiz data URI formatı.');
+            }
+
+            $meta = substr($trimmed, 0, $commaPos);
+            $payload = substr($trimmed, $commaPos + 1);
+
+            if (str_contains($meta, ';base64')) {
+                $decoded = base64_decode($payload, true);
+                if ($decoded === false) {
+                    throw new DijitalVergiException('Rapor data URI base64 içeriği çözümlenemedi.');
+                }
+
+                return $decoded;
+            }
+
+            return rawurldecode($payload);
+        }
+
+        if (preg_match('#^https?://#i', $trimmed) === 1) {
+            $gatewayHost = parse_url($this->config->gatewayUrl, PHP_URL_HOST);
+            $targetHost = parse_url($trimmed, PHP_URL_HOST);
+            $sendAuth = is_string($gatewayHost) && is_string($targetHost)
+                && strcasecmp($gatewayHost, $targetHost) === 0;
+
+            try {
+                $response = $this->client->request('GET', $trimmed, [
+                    'headers' => $this->buildHeaders(null, ['Accept' => '*/*'], $sendAuth),
+                    'http_errors' => false,
+                ]);
+            } catch (GuzzleException $e) {
+                throw new ApiException(
+                    message: 'Rapor indirilemedi: ' . $e->getMessage(),
+                    statusCode: $e->getCode(),
+                    previous: $e,
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+            if ($statusCode >= 400) {
+                throw new ApiException(
+                    message: sprintf('Rapor indirme hatası (HTTP %d).', $statusCode),
+                    statusCode: $statusCode,
+                );
+            }
+
+            return (string) $response->getBody();
+        }
+
+        $decoded = base64_decode($trimmed, true);
+        if ($decoded === false) {
+            throw new DijitalVergiException('Rapor bağlantısı ne geçerli bir URL ne de base64 içeriği.');
+        }
+
+        return $decoded;
+    }
+
+    /**
+     * GİB'den dönen `reportLink` içeriğini indirip belirtilen dosya yoluna kaydeder.
+     */
+    public function saveReportToFile(string $reportLink, string $filePath): int
+    {
+        $binary = $this->downloadReport($reportLink);
+        $written = file_put_contents($filePath, $binary);
+
+        if ($written === false) {
+            throw new DijitalVergiException(sprintf('Rapor dosyaya kaydedilemedi: %s', $filePath));
+        }
+
+        return $written;
     }
 
     /**
