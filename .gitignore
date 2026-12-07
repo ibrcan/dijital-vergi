@@ -1,5 +1,6 @@
 /vendor/
 /.idea/
+/.agents/
 /.phpunit.result.cache
 /.env
 /captcha.png
